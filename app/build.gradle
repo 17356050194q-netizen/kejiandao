@@ -1,0 +1,60 @@
+apply plugin: 'com.android.application'
+
+def privateKey = System.getenv('KJD_KEYSTORE')
+android {
+    namespace 'io.kejiandao.timetable'
+    compileSdk 35
+    defaultConfig {
+        applicationId 'io.kejiandao.timetable'
+        minSdk 26
+        targetSdk 35
+        versionCode 4
+        versionName "1.1.2"
+    }
+    flavorDimensions += 'edition'
+    productFlavors {
+        general {
+            dimension 'edition'
+            resValue 'string', 'app_name', '课间岛'
+            buildConfigField 'boolean', 'CAMPUS', 'false'
+        }
+        ncpu {
+            dimension 'edition'
+            applicationIdSuffix '.ncpu'
+            versionNameSuffix '-ncpu'
+            resValue 'string', 'app_name', '南工课表'
+            buildConfigField 'boolean', 'CAMPUS', 'true'
+        }
+    }
+    signingConfigs {
+        if (privateKey) {
+            localRelease {
+                storeFile file(privateKey)
+                storePassword System.getenv('KJD_STOREPASS')
+                keyAlias 'kejiandao'
+                keyPassword System.getenv('KJD_STOREPASS')
+            }
+        }
+    }
+    buildTypes {
+        release {
+            if (privateKey) signingConfig signingConfigs.localRelease
+            minifyEnabled false
+        }
+        debug { applicationIdSuffix '.debug' }
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+    buildFeatures { buildConfig true }
+    sourceSets.main.assets.srcDir(layout.buildDirectory.dir("bundled-assets"))
+}
+
+def buildUi = tasks.register('buildUi', Exec) {
+    workingDir rootDir
+    commandLine 'node', 'tools/build.mjs'
+    inputs.files(fileTree('../web'), fileTree('../art'), file('../tools/build.mjs'), file('../package-lock.json'), file('../LICENSE'))
+    outputs.dir(layout.buildDirectory.dir("bundled-assets"))
+}
+tasks.named("preBuild") { dependsOn(buildUi) }

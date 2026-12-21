@@ -1,0 +1,34 @@
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/widget" android:layout_width="match_parent" android:layout_height="match_parent">
+    <ImageView android:id="@+id/background" android:src="@drawable/widget_round" android:scaleType="fitXY"
+        android:layout_width="match_parent" android:layout_height="match_parent" android:importantForAccessibility="no"/>
+    <ImageView android:id="@+id/widget_art" android:scaleType="fitXY" android:visibility="gone"
+        android:layout_width="match_parent" android:layout_height="match_parent" android:importantForAccessibility="no"/>
+    <LinearLayout android:orientation="vertical" android:paddingStart="14dp" android:paddingEnd="12dp"
+        android:paddingTop="4dp" android:paddingBottom="8dp" android:layout_width="match_parent" android:layout_height="match_parent">
+        <LinearLayout android:orientation="horizontal" android:gravity="center_vertical"
+            android:layout_width="match_parent" android:layout_height="36dp">
+            <TextView android:id="@+id/school" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1"
+                android:text="@string/app_name" android:textSize="13sp" android:textColor="#354660" android:gravity="center_vertical"
+                android:ellipsize="end" android:maxLines="1" />
+            <TextView android:id="@+id/prev" android:layout_width="32dp" android:layout_height="match_parent" android:gravity="center"
+                android:contentDescription="@string/previous_day" android:text="@string/previous_arrow" android:textSize="25sp" android:textColor="#4B6186" android:includeFontPadding="false"/>
+            <TextView android:id="@+id/day" android:layout_width="wrap_content" android:layout_height="match_parent"
+                android:text="@string/example_date" android:contentDescription="@string/today" android:gravity="center" android:maxLines="1"
+                android:textColor="#1A426F" android:textStyle="bold" android:textSize="13sp"/>
+            <TextView android:id="@+id/next" android:layout_width="32dp" android:layout_height="match_parent" android:gravity="center"
+                android:contentDescription="@string/next_day" android:text="@string/next_arrow" android:textSize="25sp" android:textColor="#4B6186" android:includeFontPadding="false"/>
+        </LinearLayout>
+        <LinearLayout android:id="@+id/widget_empty" android:orientation="vertical" android:gravity="center"
+            android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1">
+            <ImageView android:id="@+id/widget_cat" android:src="@drawable/mascot" android:layout_width="40dp" android:layout_height="40dp"
+                android:layout_marginBottom="3dp" android:importantForAccessibility="no"/>
+            <TextView android:id="@+id/empty_label" android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:text="@string/empty_label" android:textSize="15sp" android:textColor="#394A64" android:gravity="center" android:maxLines="1" android:ellipsize="end"/>
+        </LinearLayout>
+        <LinearLayout android:id="@+id/widget_list" android:orientation="vertical" android:gravity="center_vertical"
+            android:visibility="gone" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1"/>
+        <TextView android:id="@+id/more" android:layout_width="match_parent" android:layout_height="18dp"
+            android:visibility="gone" android:textSize="11sp" android:gravity="end|center_vertical" android:maxLines="1"/>
+    </LinearLayout>
+</FrameLayout>

@@ -1,0 +1,20 @@
+{
+  "format": "kejiandao.skin",
+  "version": 1,
+  "name": "海盐手账",
+  "art": "pixel",
+  "mode": "light",
+  "accent": "#087e81",
+  "palette": [
+    "#109c9e",
+    "#f18c82",
+    "#6f9beb",
+    "#f6ad45",
+    "#8cc95b",
+    "#a18ce6",
+    "#e68cbc",
+    "#54c9dd"
+  ],
+  "widgetOpacity": 84,
+  "cardStyle": "tape"
+}

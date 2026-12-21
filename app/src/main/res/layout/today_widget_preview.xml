@@ -1,0 +1,21 @@
+<!-- A launcher may ignore EXTRA_APPWIDGET_PREVIEW or render this outside
+     the app. Never store a student's timetable in the public picker. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:orientation="vertical" android:background="@drawable/widget_round"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:paddingStart="16dp" android:paddingEnd="14dp"
+    android:paddingTop="8dp" android:paddingBottom="10dp">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="28dp"
+        android:orientation="horizontal" android:gravity="center_vertical">
+        <ImageView android:layout_width="22dp" android:layout_height="22dp"
+            android:src="@drawable/mascot" android:importantForAccessibility="no"/>
+        <TextView android:layout_width="0dp" android:layout_height="wrap_content"
+            android:layout_weight="1" android:layout_marginStart="5dp" android:maxLines="1"
+            android:text="@string/app_name" android:textColor="#1A426F" android:textSize="13sp" android:textStyle="bold"/>
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="@string/widget_example" android:textSize="12sp" android:textColor="#526480"/>
+    </LinearLayout>
+    <TextView style="@style/WidgetExampleRow" android:text="@string/example_math" android:textColor="#245FA7"/>
+    <TextView style="@style/WidgetExampleRow" android:text="@string/example_english" android:textColor="#9A4055"/>
+    <TextView style="@style/WidgetExampleRow" android:text="@string/example_code" android:textColor="#216856"/>
+</LinearLayout>

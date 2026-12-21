@@ -1,0 +1,3 @@
+<resources><style name="AppTheme" parent="KjdBase">
+    <item name="android:windowLightNavigationBar">true</item>
+</style></resources>

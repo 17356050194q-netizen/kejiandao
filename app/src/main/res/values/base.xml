@@ -1,0 +1,57 @@
+<resources>
+    <color name="icon_sky">#96E7FF</color>
+    <string name="widget_name">课间岛 · 今日课表</string>
+    <string name="widget_description">查看上课时间和教室，左右切换日期，点击课程查看详情</string>
+    <string name="widget_example">今日课表 · 示例</string>
+    <string name="example_math">08:00　高等数学　教一 302</string>
+    <string name="example_english">10:00　大学英语　外语 205</string>
+    <string name="example_code">14:00　程序设计　实训 305</string>
+    <style name="WidgetExampleRow">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">0dp</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:gravity">center_vertical</item>
+        <item name="android:textSize">13sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:maxLines">1</item>
+        <item name="android:ellipsize">end</item>
+    </style>
+    <string name="previous_day">前一天</string>
+    <string name="next_day">后一天</string>
+    <string name="today">回到今天</string>
+    <string name="example_date">12.21 周一</string>
+    <string name="previous_arrow" translatable="false">‹</string>
+    <string name="next_arrow" translatable="false">›</string>
+    <string name="empty_label">今天没有课啦</string>
+    <string name="webview_unavailable">课表界面未能加载。请在系统应用商店更新或启用 Android System WebView 或 Chrome 后重试。请保留应用数据。</string>
+    <string name="reload_app">重新打开课表</string>
+    <string name="extraction_timeout">提取超时。请切到「列表」重试，或点学校的「输出PDF」。</string>
+    <string name="domain_format" translatable="false">%1$s%2$s</string>
+    <string name="portal_loading">正在连接学校网站</string>
+    <string name="portal_wait">请核对上方域名，页面打开后在学校网站自行登录。</string>
+    <string name="portal_slow">学校响应较慢，可继续等待或检查校园网。已经下载了课表，可以直接选择本地 PDF。</string>
+    <string name="portal_failed">未能打开学校网站</string>
+    <string name="portal_switch_campus">切换到智慧校园</string>
+    <string name="portal_switch_direct">切换到教务系统</string>
+    <string name="portal_ready">查到课表后点网页「输出PDF」或下方「提取当前课表」。</string>
+    <string name="portal_idle">已有学校导出的文件，可以直接选本地 PDF。</string>
+    <string name="portal_desktop">电脑版</string>
+    <string name="portal_mobile">手机版</string>
+    <string name="portal_reading">正在识别…</string>
+    <string name="portal_extract">提取当前课表</string>
+    <string name="portal_receiving">接收中…</string>
+    <string name="portal_pdf">导入 PDF</string>
+    <string name="portal_other_file">此处接收 PDF 课表。Excel 可先在浏览器下载，再从文件导入。</string>
+    <style name="AppTheme" parent="KjdBase"/>
+    <style name="KjdBase" parent="android:style/Theme.Material.Light.NoActionBar">
+        <item name="android:fontFamily">sans</item>
+        <item name="android:windowBackground">#F8FBFF</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:navigationBarColor">#FFFFFF</item>
+        <item name="android:statusBarColor">#8FEAFF</item>
+        <item name="android:colorAccent">#246ED2</item>
+        <item name="android:windowNoTitle">true</item>
+        <item name="android:windowActionModeOverlay">true</item>
+        <item name="android:windowDisablePreview">false</item>
+    </style>
+</resources>

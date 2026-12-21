@@ -1,0 +1,36 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "课间岛与南工课表皮肤包 v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["format", "version", "name", "art", "mode", "accent"],
+  "$defs": {
+    "color": {"type": "string", "pattern": "^#[A-Fa-f0-9]{6}$"},
+    "percent": {"type": "integer", "minimum": 0, "maximum": 100}
+  },
+  "properties": {
+    "format": {"const": "kejiandao.skin"},
+    "version": {"const": 1},
+    "name": {"type": "string", "minLength": 1, "maxLength": 24, "pattern": "\\S"},
+    "art": {"enum": ["pixel", "pink", "night", "paper", "photo"]},
+    "mode": {"enum": ["light", "dark"]},
+    "accent": {"$ref": "#/$defs/color"},
+    "palette": {"type": "array", "minItems": 8, "maxItems": 8, "items": {"$ref": "#/$defs/color"}},
+    "cardStyle": {"enum": ["pixel", "tape", "stripe", "soft"]},
+    "widgetOpacity": {"$ref": "#/$defs/percent", "default": 92},
+    "placement": {"enum": ["header", "full"], "default": "header"},
+    "x": {"$ref": "#/$defs/percent", "default": 50},
+    "y": {"$ref": "#/$defs/percent", "default": 50},
+    "zoom": {"type": "integer", "minimum": 100, "maximum": 220, "default": 100},
+    "opacity": {"type": "integer", "minimum": 62, "maximum": 100, "default": 88},
+    "image": {
+      "type": "string",
+      "maxLength": 3900000,
+      "pattern": "^data:image/(jpeg|png|webp);base64,[a-zA-Z0-9+/]+={0,2}$"
+    }
+  },
+  "if": {"properties": {"art": {"const": "photo"}}},
+  "then": {"required": ["image"]},
+  "else": {"not": {"required": ["image"]}}
+}
+
